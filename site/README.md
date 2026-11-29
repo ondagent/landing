@@ -1,6 +1,6 @@
 # Onda landing — Cloudflare Pages
 
-Static, dependency-free landing in `site/` (single `index.html` + `assets/`). Deploy as-is.
+Static, dependency-free landing in `site/` (single `index.html` + `assets/`). Deploy as-is. The root README has the full deploy notes and the check (`node scripts/check-site.mjs`).
 
 ## Deploy (one human step: the Cloudflare login)
 
@@ -11,7 +11,7 @@ npx wrangler pages deploy site --project-name onda
 
 First deploy creates the `onda` Pages project and prints `https://onda.pages.dev`.
 Later deploys reuse it. No build command, no env vars, no secrets.
-Config: repo-root `wrangler.toml` (`pages_build_output_dir = "site"`).
+Config: repo-root `wrangler.toml` (`name = "onda"`, `pages_build_output_dir = "site"`). Production still deploys from the original monorepo until the project owner says otherwise.
 
 Alternative: Pages dashboard → Create → Upload assets → upload the `site/` folder.
 
@@ -20,7 +20,7 @@ All CTAs point to the live app: https://onda.wonderfulsky-b50ff12c.eastus.azurec
 ## Screenshots (language-matched, v0.3.2)
 
 `assets/en/*` and `assets/es/*` are straight captures of the real app
-(`apps/web` served locally with the API), one set per landing language; the
+(`ondagent/web` served locally against `ondagent/api`), one set per landing language; the
 EN/ES toggle swaps the images with the copy. Never edit pixels to translate.
 
 - Demo set per language (DIN-24): `step1-ask` (chat with the Spanish order),
@@ -30,7 +30,7 @@ EN/ES toggle swaps the images with the copy. Never edit pixels to translate.
   these real captures (click / Prev-Next / Play); the hero reuses
   `step3-confirm`. Never pixel-edit a capture; framing crops of full-page
   renders are the only allowed transform.
-- App display language: `apps/web/src/i18n.ts` — `?lang=en` (persisted to
+- App display language: `src/i18n.ts` in `ondagent/web` — `?lang=en` (persisted to
   `onda-app-lang`) or the header ES/EN switch. Display strings only; chat
   orders sent to the parser are always composed in es-AR, and the EN UI
   says so. Recapture by running the app + API locally and screenshotting
