@@ -1,12 +1,22 @@
 # Changelog
 
-Release notes for `ondagent/landing` (Spanish, the project's working language). **Version: 0.1.0**, the first version of this repository. The landing page was developed in the original monorepo (`meschinidino/agent-trading`), whose release numbers (0.3.0 to 0.5.5 for the landing work below) belonged to the whole product, not to the landing; its own line starts here at 0.1.0 and is not derived from them.
+Release notes for `ondagent/landing` (Spanish, the project's working language). **Version: 0.2.0**. The landing page was developed in the original monorepo (`meschinidino/agent-trading`), whose release numbers (0.3.0 to 0.5.5 for the landing work below) belonged to the whole product, not to the landing; its own line starts here at 0.1.0 and is not derived from them.
+
+## [0.2.0]
+
+### Changed
+- La landing ES/EN y sus metadatos presentan la inversión simulada: US$10 de SPYx como ejemplo, cotización de Jupiter separada de la operación simulada y cuenta requerida para abrir la demo.
+- El recorrido conserva las capturas ilustrativas. La conexión MCP se describe como manual, con Streamable HTTP y token de Onda; el usuario confirma en Onda.
+- La documentación enlaza la URL provisional verificada, sin dar por confirmado el mecanismo de publicación.
+
+### Fixed
+- En móvil, el desplazamiento horizontal se limita a la fila de pasos; el recorrido ya no ensancha toda la página.
 
 ## [0.1.0] - 2026-11-29
 
 ### Added
 - **Repositorio propio para la landing (split del monorepo):** `site/` y `wrangler.toml` pasaron a `ondagent/landing` con la historia de sus archivos. Nuevos: `VERSION`, README EN/ES, CONTRIBUTING, CI y `scripts/check-site.mjs` (titular, assets, anchors, sin scripts externos, `wrangler.toml` publicando `site/` como proyecto `onda`).
-- Notas de deploy a Cloudflare Pages (`wrangler pages deploy site --project-name onda`) y de rollback. Documentadas, no ejecutadas: producción sigue desplegando desde el monorepo original.
+- Notas de deploy a Cloudflare Pages (`wrangler pages deploy site --project-name onda`) y de rollback. Registradas al separar el repositorio.
 
 ### Changed
 - Los dos enlaces "Ver el código" / pie de página apuntan ahora a la organización `github.com/ondagent` en lugar de `meschinidino/agent-trading`. El resto del copy, el titular "Your own personal broker." / "Tu broker personal." y las capturas no cambian.
