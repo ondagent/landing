@@ -2,9 +2,9 @@ English | [Español](README.es.md)
 
 # Onda Landing
 
-This repository holds Onda’s landing page. Onda is a natural-language agent for simulated investing in tokenized stocks and ETFs (xStocks). The demo requires an account. Jupiter provides market quotes; Onda simulates fills without using real money. The page is static (`site/index.html` and `site/assets/`), with no build step, dependencies or secrets.
+This repository holds Onda’s landing page. Onda is a natural-language agent for simulated investing in tokenized stocks and ETFs (xStocks). The demo requires an account. Jupiter provides market quotes; Onda simulates fills without using real money. The page is static (`site/index.html` and `site/assets/`), with no build step or dependencies; only the deploy workflow uses a Cloudflare token (see [`DEPLOY.md`](DEPLOY.md)).
 
-**Version 0.2.0** · [Provisional landing](https://onda-25v.pages.dev/) · [Demo app](https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/)
+**Version 0.2.1** · [Provisional landing](https://onda-25v.pages.dev/) · [Demo app](https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/)
 
 ## How the three repositories relate
 
@@ -14,7 +14,7 @@ Onda used to live in one monorepo (`meschinidino/agent-trading`, last commit `6c
 | --- | --- | --- |
 | [`ondagent/api`](https://github.com/ondagent/api) | Go backend, Node rollback API, Dockerfiles, deploy, specs and the versioned contract | 0.13.1 |
 | [`ondagent/web`](https://github.com/ondagent/web) | Web client (the app the landing screenshots come from) | 0.13.1 |
-| [`ondagent/landing`](https://github.com/ondagent/landing) (this one) | This static page and its Cloudflare Pages config | 0.2.0 |
+| [`ondagent/landing`](https://github.com/ondagent/landing) (this one) | This static page and its Cloudflare Pages config | 0.2.1 |
 
 The landing has no code dependency on the other two: it links to the live app and its screenshots are straight captures of the real app (recaptured by running `ondagent/web` against `ondagent/api`; see [`site/README.md`](site/README.md)). It is versioned independently, starting at 0.1.0 in this repository (the page was released inside the monorepo as part of its 0.3.x line, see the [CHANGELOG](CHANGELOG.md)).
 
@@ -38,7 +38,7 @@ Verifies the headline, that every referenced asset exists, that anchors resolve,
 
 ## Published landing
 
-The verified provisional URL is [onda-25v.pages.dev](https://onda-25v.pages.dev/). There is no custom domain. This repository’s `wrangler.toml` declares `name = "onda"` and `pages_build_output_dir = "site"`; that configuration does not establish which project or workflow publishes the provisional site.
+The verified provisional URL is [onda-25v.pages.dev](https://onda-25v.pages.dev/). There is no custom domain. This repository’s `wrangler.toml` declares `name = "onda"` and `pages_build_output_dir = "site"`; the Pages project is Direct Upload. A green CI run on `main` publishes it through `.github/workflows/deploy.yml` with verification and automatic rollback; see [`DEPLOY.md`](DEPLOY.md).
 
 ## Contributing and license
 
