@@ -9,6 +9,16 @@ const errors = [];
 const expect = (ok, message) => { if (!ok) errors.push(message); };
 
 expect(html.includes('<h1 data-en="Simulated investing." data-es="Inversión simulada.">Simulated investing.</h1>'), "hero headline 'Simulated investing.' is missing or changed");
+const limitEs = "límite provisional de USD 15, revisar antes de abrir al público";
+const limitEn = "Provisional limit of USD 15, review before opening to the public";
+expect(html.includes(limitEs), "the provisional limit notice is missing in Spanish");
+expect(html.includes(limitEn), "the provisional limit notice is missing in English");
+expect(html.split("PAPER · DEVNET").length - 1 >= 3, "the PAPER · DEVNET badge must appear in the hero and in the footer");
+expect(html.includes("EXECUTION_ENABLED=false"), "the demo must state that execution is off (EXECUTION_ENABLED=false)");
+expect(html.includes("Próximamente") && html.includes("Coming soon"), "pending features must be labelled as coming soon in both languages");
+for (const feature of ["Cuenta con verificación y sesiones", "Mi Wallet (devnet)", "Recibir, con faucet", "Enviar y Swap"])
+  expect(html.includes(feature), `pending feature missing from the landing: ${feature}`);
+expect(!/US\$25|US\$50/.test(html), "stale US$25/US$50 limits are still in the copy");
 expect(html.includes('<link rel="canonical" href="https://onda-25v.pages.dev/">'), "canonical URL must name the verified provisional landing");
 expect(!html.includes("onda.pages.dev"), "unrelated Pages host found in site/index.html");
 expect(/<html[^>]*lang="/.test(html), "<html> needs a lang attribute");
