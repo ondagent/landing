@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="Onda — Simulated investing" data-es="Onda — Inversión simulada">Onda — Simulated investing</title>
-<meta name="description" data-en-content="Internal demo of Onda, a natural-language agent for simulated investing in tokenized stocks and ETFs on PAPER/DEVNET. Jupiter quotes, simulated fills, execution off. No real money." data-es-content="Demo interna de Onda, un agente en lenguaje natural para inversión simulada en acciones y ETF tokenizados en PAPER/DEVNET. Cotizaciones de Jupiter, operaciones simuladas y ejecución apagada. Sin dinero real." content="Internal demo of Onda, a natural-language agent for simulated investing in tokenized stocks and ETFs on PAPER/DEVNET. Jupiter quotes, simulated fills, execution off. No real money.">
-<meta property="og:title" data-en-content="Onda — Simulated investing" data-es-content="Onda — Inversión simulada" content="Onda — Simulated investing">
-<meta property="og:description" data-en-content="Internal demo of Onda, a natural-language agent for simulated investing in tokenized stocks and ETFs on PAPER/DEVNET. Jupiter quotes, simulated fills, execution off. No real money." data-es-content="Demo interna de Onda, un agente en lenguaje natural para inversión simulada en acciones y ETF tokenizados en PAPER/DEVNET. Cotizaciones de Jupiter, operaciones simuladas y ejecución apagada. Sin dinero real." content="Internal demo of Onda, a natural-language agent for simulated investing in tokenized stocks and ETFs on PAPER/DEVNET. Jupiter quotes, simulated fills, execution off. No real money.">
+<title data-en="Onda — Investing with an AI assistant" data-es="Onda — Inversión con un asistente de IA">Onda — Investing with an AI assistant</title>
+<meta name="description" data-en-content="Onda is building an AI assistant to help you explore assets, understand investment decisions and stay in control. Try the simulated demo without real money." data-es-content="Onda está construyendo un asistente de IA para explorar activos, entender decisiones de inversión y mantener el control. Probá la demo simulada sin dinero real." content="Onda is building an AI assistant to help you explore assets, understand investment decisions and stay in control. Try the simulated demo without real money.">
+<meta property="og:title" data-en-content="Onda — Investing with an AI assistant" data-es-content="Onda — Inversión con un asistente de IA" content="Onda — Investing with an AI assistant">
+<meta property="og:description" data-en-content="Onda is building an AI assistant to help you explore assets, understand investment decisions and stay in control. Try the simulated demo without real money." data-es-content="Onda está construyendo un asistente de IA para explorar activos, entender decisiones de inversión y mantener el control. Probá la demo simulada sin dinero real." content="Onda is building an AI assistant to help you explore assets, understand investment decisions and stay in control. Try the simulated demo without real money.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onda-25v.pages.dev/">
 <meta property="og:image" data-en-content="https://onda-25v.pages.dev/assets/en/step3-confirm.png" data-es-content="https://onda-25v.pages.dev/assets/es/step3-confirm.png" content="https://onda-25v.pages.dev/assets/en/step3-confirm.png">
@@ -16,40 +16,29 @@
 <style>
 :root{--bg:#0a0b0d;--bg2:#0c0e11;--panel:#0e1013;--panel2:#14171c;--inset:#191d24;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--text:#f2f4f7;--muted:#9aa3ad;--faint:#828b95;--lime:#a8c256;--lime-ink:#141a08;--green:#3fce8f;--red:#f27676;--amber:#e3b341;--r:16px}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+a{color:inherit}
 body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-.num{font-variant-numeric:tabular-nums}a{color:inherit}
 :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 header{position:sticky;top:0;z-index:20;background:rgba(10,11,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:16px;height:56px}
+.bar{display:flex;align-items:center;gap:16px;min-height:68px;padding-block:7px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;text-decoration:none}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--lime)}
-.pill{font-size:12px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.net{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--lime);border:1px solid rgba(168,194,86,.45);background:rgba(168,194,86,.08);border-radius:999px;padding:4px 11px;white-space:nowrap}
-.net::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--lime)}
-.net em{font-style:normal;font-weight:400;letter-spacing:0;color:var(--muted);font-size:12.5px}
-.hero .net{margin-bottom:18px;white-space:normal;flex-wrap:wrap;max-width:100%;align-items:flex-start;row-gap:3px}
-.hero .net::before{margin-top:5px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
 .ncard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.ncard h3{font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ncard h2,.ncard h3{font-size:16px;margin-bottom:6px}
 .ncard p{font-size:14px;color:var(--muted)}
-.soon{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(227,179,65,.4);border-radius:999px;padding:2px 9px}
-footer .net{font-size:11px}
 .bar nav{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:13.5px;color:var(--muted)}
-.bar nav a{text-decoration:none}.bar nav a:hover{color:var(--text)}
+.bar nav a{text-decoration:none}.bar nav a:not(.btn):hover{color:var(--text)}
 .lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;padding:5px 10px;cursor:pointer}
+.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;padding:5px 10px;min-height:30px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--panel2);color:var(--text)}
+.lang button:focus-visible{outline-offset:-3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);color:var(--lime-ink);font-weight:700;text-decoration:none;border-radius:11px;padding:12px 20px;min-height:46px;font-size:14.5px;border:1px solid var(--lime)}
 .btn:hover{filter:brightness(1.06)}
-.btn.ghost{background:var(--panel);color:var(--text);border-color:var(--line2)}
-.btn.small{padding:8px 14px;min-height:38px;font-size:13px}
-.hero{padding:44px 0 32px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-h1{font-size:clamp(52px,7.2vw,96px);line-height:.98;letter-spacing:-.03em;font-weight:800}
+.btn.small{padding:8px 14px;min-height:38px;font-size:13px;line-height:1.15}
 .lede{margin-top:18px;font-size:19px;color:#cfd4da;max-width:32em}
 .cta{margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.fine{margin-top:12px;font-size:12.5px;color:var(--faint);max-width:36em}
 .textlink{color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:3px}.textlink:hover{color:var(--text)}
 .frame{border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .frame .chrome{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg2)}
@@ -57,10 +46,6 @@ h1{font-size:clamp(52px,7.2vw,96px);line-height:.98;letter-spacing:-.03em;font-w
 .frame .chrome span{margin-left:8px;font-size:12px;color:var(--faint)}
 .frame img{display:block;width:100%;height:auto}
 .cap{font-size:12.5px;color:var(--faint);margin-top:10px}
-.strip{border-block:1px solid var(--line);background:var(--bg2)}
-.strip .wrap{display:flex;gap:28px;overflow-x:auto;padding:12px 24px;scrollbar-width:none}
-.tk{display:flex;gap:8px;white-space:nowrap;font-size:13px;color:var(--muted)}
-.tk b{color:var(--text)}
 section{padding:52px 0}
 h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.12;max-width:22em}
 .sub{margin-top:12px;color:var(--muted);font-size:16.5px;max-width:44em}
@@ -92,74 +77,86 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.12;max-w
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .card h3{font-size:16.5px;margin-bottom:6px}
 .card p{font-size:14px;color:var(--muted)}
-.states{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:12.5px}
-.states span{border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:#cfd4da}
-.states b{color:var(--muted);font-weight:400}
-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--faint);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-td{color:#d6dbe1}td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
-ul.tight{margin:10px 0 0 18px;color:var(--muted);font-size:14.5px}ul.tight li{margin:6px 0}
 .slider{margin-top:22px;background:var(--inset);border:1px solid var(--line2);border-radius:999px;height:56px;position:relative;overflow:hidden;touch-action:none}
 .slider .fill{position:absolute;inset:0;width:56px;background:rgba(168,194,86,.16)}
 .slider .thumb{position:absolute;top:4px;left:4px;width:48px;height:48px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:flex;align-items:center;justify-content:center;font-weight:800;cursor:grab;user-select:none}
 .slider .label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13.5px;color:var(--muted);pointer-events:none}
 .slider.done .label{color:var(--text)}
 .notice{border:1px solid rgba(227,179,65,.4);background:rgba(227,179,65,.07);border-radius:var(--r);padding:22px 24px}
-.notice h3{color:var(--amber);font-size:16px;margin-bottom:6px}.notice p{color:#d8cfb8;font-size:14.5px}
+.notice p{color:#d8cfb8;font-size:14.5px}
 footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:13.5px}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:#cfd4da}
-.tablewrap{overflow-x:auto}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px}.grid2{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.bar nav a.hide{display:none}.pill{display:none}.bar{gap:10px}.bar nav{gap:10px}table{min-width:560px}footer .wrap{flex-direction:column;gap:12px}.demo{grid-template-columns:minmax(0,1fr)}.demo-steps{flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.dstep{flex:0 0 210px}.demo-controls{margin-top:0}.stage-view{height:118vw}}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:15px}
+.hero{display:grid;align-items:center;padding:72px 24px 58px;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:48px}
+.hero h1{font-size:clamp(45px,5vw,74px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+.hero h1 span{display:block}
+.hero h1 span+span{color:var(--lime);margin-top:5px}
+.hero-preview{min-width:0}
+.hero-preview .frame{border-color:rgba(168,194,86,.32)}
+.demo-note{color:var(--muted);font-size:13px;margin-top:9px}
+header .nav-demo{display:grid;justify-items:center;gap:2px}
+header .demo-note{font-size:11px;margin:0;white-space:nowrap}
+.principles{border-block:1px solid var(--line);background:var(--bg2)}
+.principles .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:20px}
+.principles .ncard{border:0;border-radius:0;background:none;padding:14px 24px}
+.principles .ncard:first-child{padding-left:0}
+.principles .ncard+.ncard{border-left:1px solid var(--line2)}
+section[id]{scroll-margin-top:84px}
+.demo-disclaimer{padding-top:0}
+.notice h2{color:var(--amber);font-size:16px;margin-bottom:6px}
+footer .dot{display:inline-block}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:42px 32px}.hero h1{text-wrap:initial}.grid2{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.bar nav a.hide{display:none}.bar{gap:10px}.bar nav{gap:10px}footer .wrap{flex-direction:column;gap:12px}.demo{grid-template-columns:minmax(0,1fr)}.demo-steps{flex-direction:row;overflow-x:auto;padding:3px;scrollbar-width:none}.dstep{flex:0 0 210px}.demo-controls{margin-top:0}.stage-view{height:118vw}}
+@media(max-width:540px){.wrap{padding-inline:16px}.hero h1{font-size:clamp(39px,9.8vw,52px)}.lede{font-size:17px}.principles .wrap{grid-template-columns:1fr;padding-block:9px}.principles .ncard,.principles .ncard:first-child{padding:12px 0}.principles .ncard+.ncard{border-left:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage-view figure{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="#"><span class="dot"></span>Onda</a>
-<span class="pill">PAPER · DEVNET</span>
-<nav>
-<a class="hide" href="#demo" data-en="Demo" data-es="Demo">Demo</a>
-<a class="hide" href="#gate" data-en="The gate" data-es="La compuerta">The gate</a>
-<a class="hide" href="#next" data-en="Coming next" data-es="Lo que viene">Coming next</a>
-<a class="hide" href="#byoa" data-en="Two doors" data-es="Dos puertas">Two doors</a>
-<span class="lang" role="group" aria-label="Language" data-en-label="Language" data-es-label="Idioma"><button id="len" aria-pressed="true">EN</button><button id="les" aria-pressed="false">ES</button></span>
-<a class="btn small" aria-describedby="demo-requirements" href="https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/" data-en="Open demo" data-es="Abrir demo">Open demo</a>
+<a class="brand" href="#"><span class="dot" aria-hidden="true"></span>Onda</a>
+<nav aria-label="Main navigation" data-en-label="Main navigation" data-es-label="Navegación principal">
+<a class="hide" href="#demo" data-en="Demo walkthrough" data-es="Recorrido de la demo">Demo walkthrough</a>
+<a class="hide" href="#gate" data-en="Your control" data-es="Tu control">Your control</a>
+<a class="hide" href="#next" data-en="Product vision" data-es="Visión del producto">Product vision</a>
+<a class="hide" href="#byoa" data-en="Integrations" data-es="Integraciones">Integrations</a>
+<span class="lang" role="group" aria-label="Language" data-en-label="Language" data-es-label="Idioma"><button id="len" type="button" lang="en" aria-label="English" aria-pressed="true">EN</button><button id="les" type="button" lang="es" aria-label="Español" aria-pressed="false">ES</button></span>
+<div class="nav-demo"><a class="btn small" href="https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/" aria-describedby="header-demo-note" data-en="Explore the demo" data-es="Explorar la demo">Explore the demo</a><p class="demo-note" id="header-demo-note" data-en="Simulated · no real money" data-es="Simulada · sin dinero real">Simulated · no real money</p></div>
 </nav></div></header>
 
 <main>
 <div class="wrap hero">
 <div>
-<span class="net">PAPER · DEVNET <em data-en="no real money · execution off" data-es="sin dinero real · ejecución apagada">no real money · execution off</em></span>
-<h1 data-en="Simulated investing." data-es="Inversión simulada.">Simulated investing.</h1>
-<p class="lede" data-en="Ask Onda to simulate buying USD 10 of SPYx. The chat takes orders in Spanish (es-AR). Review the Jupiter quote, then slide to confirm." data-es="Pedile a Onda que simule una compra de USD 10 de SPYx. El chat recibe órdenes en español (es-AR). Revisá la cotización de Jupiter y deslizá para confirmar.">Ask Onda to simulate buying USD 10 of SPYx. The chat takes orders in Spanish (es-AR). Review the Jupiter quote, then slide to confirm.</p>
+<p class="eyebrow" data-en="Investing with an AI assistant" data-es="Inversión con un asistente de IA">Investing with an AI assistant</p>
+<h1><span data-en="Invest thoughtfully." data-es="Invertí con criterio.">Invest thoughtfully.</span> <span data-en="Stay in control." data-es="Vos tenés el control.">Stay in control.</span></h1>
+<p class="lede" data-en="We’re building Onda to help you explore assets, understand the details behind an investment decision and decide for yourself." data-es="Estamos construyendo Onda para que puedas explorar activos, entender los detalles detrás de una decisión de inversión y decidir por tu cuenta.">We’re building Onda to help you explore assets, understand the details behind an investment decision and decide for yourself.</p>
 <div class="cta">
-<a class="btn" href="https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/" data-en="Open demo · account required" data-es="Abrir demo · requiere cuenta">Open demo · account required</a>
+<a class="btn" href="https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/" aria-describedby="demo-requirements" data-en="Explore the demo" data-es="Explorar la demo">Explore the demo</a>
 <a class="textlink" href="https://github.com/ondagent" data-en="Read the code" data-es="Ver el código">Read the code</a>
 </div>
-<p class="fine" id="demo-requirements" data-en="Internal demo · account required · no real money · execution off (EXECUTION_ENABLED=false) · not financial advice" data-es="Demo interna · requiere cuenta · sin dinero real · ejecución apagada (EXECUTION_ENABLED=false) · no es asesoramiento financiero">Internal demo · account required · no real money · execution off (EXECUTION_ENABLED=false) · not financial advice</p>
+<p class="demo-note" id="demo-requirements" data-en="Simulated demo. No real money. Account required." data-es="Demo simulada. Sin dinero real. Requiere cuenta.">Simulated demo. No real money. Account required.</p>
 </div>
-<div>
-<div class="frame"><div class="chrome"><i></i><i></i><i></i><span data-en="onda — simulated proposal" data-es="onda — propuesta simulada">onda — simulated proposal</span></div><img id="heroShot" src="assets/en/step3-confirm.png" data-en-src="assets/en/step3-confirm.png" data-es-src="assets/es/step3-confirm.png" data-en-alt="Onda confirmation card for a 10 USDC simulated buy of SPYx, with slide-to-sign" data-es-alt="Tarjeta de confirmación de Onda para una compra simulada de 10 USDC de SPYx, con deslizar para firmar" alt="Onda confirmation card for a 10 USDC simulated buy of SPYx, with slide-to-sign" width="1760" height="1180"></div>
-<p class="cap" data-en="Illustrative screenshot of a simulated proposal." data-es="Captura ilustrativa de una propuesta simulada.">Illustrative screenshot of a simulated proposal.</p>
-</div>
+<figure class="hero-preview">
+<div class="frame"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span data-en="Onda · simulated demo" data-es="Onda · demo simulada">Onda · simulated demo</span></div><img src="assets/en/step3-confirm.png" data-en-src="assets/en/step3-confirm.png" data-es-src="assets/es/step3-confirm.png" data-en-alt="Onda demo showing the details of a simulated SPYx purchase before confirmation" data-es-alt="Demo de Onda con el detalle de una compra simulada de SPYx antes de confirmar" alt="Onda demo showing the details of a simulated SPYx purchase before confirmation" width="1280" height="1240"></div>
+<figcaption class="cap" data-en="From the demo: review a simulated purchase before confirming." data-es="En la demo: revisá una compra simulada antes de confirmarla.">From the demo: review a simulated purchase before confirming.</figcaption>
+</figure>
 </div>
 
-<div class="strip" aria-label="Markets" data-en-label="Markets" data-es-label="Mercados"><div class="wrap">
-<span class="tk"><b>SPYx</b> S&amp;P 500 · 1:1</span><span class="tk"><b>AAPLx</b> Apple · 1:1</span><span class="tk"><b>NVDAx</b> Nvidia · 1:1</span><span class="tk"><b>USDC</b> Solana</span><span class="tk" data-en="Market quotes in the app · Jupiter" data-es="Cotizaciones de mercado en la app · Jupiter">Market quotes in the app · Jupiter</span>
+<div class="principles"><div class="wrap">
+<div class="ncard"><h2 data-en="Explore assets" data-es="Explorá activos">Explore assets</h2><p data-en="Start with a question in your own words." data-es="Empezá con una pregunta en tus propias palabras.">Start with a question in your own words.</p></div>
+<div class="ncard"><h2 data-en="Understand the details" data-es="Entendé los detalles">Understand the details</h2><p data-en="See what the assistant proposes and what the quote means for that decision." data-es="Mirá qué propone el asistente y qué significa la cotización para esa decisión.">See what the assistant proposes and what the quote means for that decision.</p></div>
+<div class="ncard"><h2 data-en="Make the call" data-es="Decidí vos">Make the call</h2><p data-en="Review the proposal and decide whether to confirm it." data-es="Revisá la propuesta y decidí si querés confirmarla.">Review the proposal and decide whether to confirm it.</p></div>
 </div></div>
 
 <section id="demo"><div class="wrap">
 <h2 data-en="Watch a simulated buy, start to finish" data-es="Mirá una compra simulada, de principio a fin">Watch a simulated buy, start to finish</h2>
 <div class="demo">
 <div>
-<div class="demo-steps" role="list" aria-label="Demo steps" data-en-label="Demo steps" data-es-label="Pasos de la demo">
+<div class="demo-steps" role="group" aria-label="Demo steps" data-en-label="Demo steps" data-es-label="Pasos de la demo">
 <button class="dstep" type="button" data-step="0" aria-current="step"><span class="n">01</span><span class="t" data-en="Ask for a simulated buy in Spanish." data-es="Pedí una compra simulada en español.">Ask for a simulated buy in Spanish.</span></button>
 <button class="dstep" type="button" data-step="1"><span class="n">02</span><span class="t" data-en="See the Jupiter quote captured for the demo." data-es="Mirá la cotización de Jupiter registrada para la demo.">See the Jupiter quote captured for the demo.</span></button>
 <button class="dstep" type="button" data-step="2"><span class="n">03</span><span class="t" data-en="Review the proposal before confirming." data-es="Revisá la propuesta antes de confirmar.">Review the proposal before confirming.</span></button>
 <button class="dstep" type="button" data-step="3"><span class="n">04</span><span class="t" data-en="Slide in Onda to confirm the simulation." data-es="Deslizá en Onda para confirmar la simulación.">Slide in Onda to confirm the simulation.</span></button>
-<button class="dstep" type="button" data-step="4"><span class="n">05</span><span class="t" data-en="The receipt shows the simulated fill and balance credit." data-es="El recibo muestra la operación simulada y la acreditación en el saldo de la demo.">The receipt shows the simulated fill and balance credit.</span></button>
+<button class="dstep" type="button" data-step="4"><span class="n">05</span><span class="t" data-en="See the simulated purchase in the receipt." data-es="Mirá la compra simulada en el recibo.">See the simulated purchase in the receipt.</span></button>
 </div>
 <div class="demo-controls">
 <button class="dbtn" id="dPrev" type="button" data-en="← Prev" data-es="← Anterior">← Prev</button>
@@ -172,10 +169,10 @@ footer a{color:#cfd4da}
 <div class="chrome"><i></i><i></i><i></i><span data-en="onda — simulated trade screenshot" data-es="onda — captura de una operación simulada">onda — simulated trade screenshot</span></div>
 <div class="stage-view" id="stageView">
 <figure class="on"><img src="assets/en/step1-ask.png" data-en-src="assets/en/step1-ask.png" data-es-src="assets/es/step1-ask.png" data-en-alt="Onda chat and a simulated proposal for 10 USDC of SPYx" data-es-alt="Chat de Onda y propuesta simulada de 10 USDC de SPYx" alt="Onda chat and a simulated proposal for 10 USDC of SPYx"></figure>
-<figure class="qp"><img src="assets/en/step2-quote.png" data-en-src="assets/en/step2-quote.png" data-es-src="assets/es/step2-quote.png" data-en-alt="Onda swap panels showing 10 USDC to SPYx at the Jupiter quote captured for the demo" data-es-alt="Paneles del swap de Onda: 10 USDC a SPYx a la cotización de Jupiter registrada para la demo" alt="Onda swap panels showing 10 USDC to SPYx at the Jupiter quote captured for the demo" loading="lazy"></figure>
-<figure><img src="assets/en/step3-confirm.png" data-en-src="assets/en/step3-confirm.png" data-es-src="assets/es/step3-confirm.png" data-en-alt="Onda confirmation card: proposal terms and slide-to-confirm before simulation" data-es-alt="Tarjeta de confirmación de Onda: términos de la propuesta y control de confirmación antes de simular" alt="Onda confirmation card: guaranteed minimum and slide-to-sign, nothing executed yet" loading="lazy"></figure>
-<figure><img src="assets/en/step4-slide.png" data-en-src="assets/en/step4-slide.png" data-es-src="assets/es/step4-slide.png" data-en-alt="Onda confirmation card with the slide-to-sign knob mid-gesture" data-es-alt="Tarjeta de confirmación de Onda con el knob de deslizar para firmar a mitad del gesto" alt="Onda confirmation card with the slide-to-sign knob mid-gesture" loading="lazy"></figure>
-<figure><img src="assets/en/step5-receipt.png" data-en-src="assets/en/step5-receipt.png" data-es-src="assets/es/step5-receipt.png" data-en-alt="Onda receipt showing the simulated SPYx credit and the quote used" data-es-alt="Recibo de Onda con la acreditación simulada de SPYx y la cotización utilizada" alt="Onda receipt showing the simulated SPYx credit and the quote used" loading="lazy"></figure>
+<figure class="qp" aria-hidden="true"><img src="assets/en/step2-quote.png" data-en-src="assets/en/step2-quote.png" data-es-src="assets/es/step2-quote.png" data-en-alt="Onda swap panels showing 10 USDC to SPYx at the Jupiter quote captured for the demo" data-es-alt="Paneles del swap de Onda: 10 USDC a SPYx a la cotización de Jupiter registrada para la demo" alt="Onda swap panels showing 10 USDC to SPYx at the Jupiter quote captured for the demo" loading="lazy"></figure>
+<figure aria-hidden="true"><img src="assets/en/step3-confirm.png" data-en-src="assets/en/step3-confirm.png" data-es-src="assets/es/step3-confirm.png" data-en-alt="Onda confirmation card: proposal terms and slide-to-confirm before simulation" data-es-alt="Tarjeta de confirmación de Onda: términos de la propuesta y control de confirmación antes de simular" alt="Onda confirmation card: proposal terms and slide-to-confirm before simulation" loading="lazy"></figure>
+<figure aria-hidden="true"><img src="assets/en/step4-slide.png" data-en-src="assets/en/step4-slide.png" data-es-src="assets/es/step4-slide.png" data-en-alt="Onda confirmation card with the slide-to-sign knob mid-gesture" data-es-alt="Tarjeta de confirmación de Onda con el knob de deslizar para firmar a mitad del gesto" alt="Onda confirmation card with the slide-to-sign knob mid-gesture" loading="lazy"></figure>
+<figure aria-hidden="true"><img src="assets/en/step5-receipt.png" data-en-src="assets/en/step5-receipt.png" data-es-src="assets/es/step5-receipt.png" data-en-alt="Onda receipt showing the simulated SPYx credit and the quote used" data-es-alt="Recibo de Onda con la acreditación simulada de SPYx y la cotización utilizada" alt="Onda receipt showing the simulated SPYx credit and the quote used" loading="lazy"></figure>
 </div>
 <div class="stage-cap"><span class="n" id="capN">01 / 05</span><p id="capText">Ask for a simulated buy in Spanish.</p></div>
 </div>
@@ -183,64 +180,55 @@ footer a{color:#cfd4da}
 </div></section>
 
 <section id="gate" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-<h2 data-en="You confirm the simulation in Onda." data-es="Vos confirmás la simulación en Onda.">You confirm the simulation in Onda.</h2>
+<h2 data-en="The assistant proposes. You decide." data-es="El asistente propone. Vos decidís.">The assistant proposes. You decide.</h2>
 <div class="grid2">
-<div class="card"><h3 data-en="The gate" data-es="La compuerta">The gate</h3>
-<div class="states"><span>proposed</span><b>→</b><span>pending_confirmation</span><b>→</b><span>executing</span><b>→</b><span>executed / failed</span></div>
-<ul class="tight">
-<li data-en="One pending proposal at a time. Expires in ≤60s." data-es="Una propuesta pendiente por vez. Vence en ≤60s.">One pending proposal at a time. Expires in ≤60s.</li>
-<li data-en="A “yes” in chat is never a signature." data-es="Un «sí» en el chat nunca es una firma.">A “yes” in chat is never a signature.</li>
-<li data-en="When transfers, swaps and copy-sharing ship, they will share one daily counter: provisional limit of USD 15, review before opening to the public." data-es="Cuando lleguen transferencias, swaps y copy-sharing, van a compartir un mismo contador diario; límite provisional de USD 15, revisar antes de abrir al público.">When transfers, swaps and copy-sharing ship, they will share one daily counter: provisional limit of USD 15, review before opening to the public.</li>
-</ul></div>
+<div class="card">
+<h3 data-en="Review before you confirm" data-es="Revisá antes de confirmar">Review before you confirm</h3>
+<p data-en="In the demo, Onda shows you what you’d buy and the quote used for the proposal. A reply in chat doesn’t confirm anything: you can review the details and decide whether to confirm the simulation." data-es="En la demo, Onda te muestra qué comprarías y qué cotización usó para la propuesta. Una respuesta en el chat no confirma nada: podés revisar los detalles y decidir si confirmás la simulación.">In the demo, Onda shows you what you’d buy and the quote used for the proposal. A reply in chat doesn’t confirm anything: you can review the details and decide whether to confirm the simulation.</p>
+</div>
 <div class="card"><h3 data-en="Try the gesture" data-es="Probá el gesto">Try the gesture</h3>
 <p data-en="Drag to the end to practice. This slider doesn’t place an order." data-es="Arrastrá hasta el final para practicar. Este control no envía ninguna orden.">Drag to the end to practice. This slider doesn’t place an order.</p>
 <div class="slider" id="slider" role="slider" aria-label="Practice confirmation" data-en-label="Practice confirmation" data-es-label="Practicá la confirmación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div><div class="label" id="slabel" data-en="Slide to confirm · practice only" data-es="Deslizá para confirmar · solo práctica">Slide to confirm · practice only</div><div class="thumb" id="thumb">→</div></div>
 </div></div></div></section>
 
 <section id="next"><div class="wrap">
-<span class="net">PAPER · DEVNET</span>
-<h2 style="margin-top:14px" data-en="In preparation, not available yet" data-es="En preparación, todavía sin habilitar">In preparation, not available yet</h2>
-<p class="sub" data-en="Accounts with verification and sessions, Mi Wallet, Receive and Send/Swap are being built on devnet and paper. None of them is enabled in the public demo: what you can try today is a simulated buy against a simulated balance." data-es="La cuenta con verificación y sesiones, Mi Wallet, Recibir y Enviar/Swap se están construyendo en devnet y paper. Ninguna está habilitada en la demo pública: lo que podés probar hoy es una compra simulada contra un saldo simulado de la demo.">Accounts with verification and sessions, Mi Wallet, Receive and Send/Swap are being built on devnet and paper. None of them is enabled in the public demo: what you can try today is a simulated buy against a simulated balance.</p>
+<p class="eyebrow" data-en="Not available in the demo" data-es="No disponible en la demo">Not available in the demo</p>
+<h2 data-en="What we’re working toward" data-es="Hacia dónde vamos">What we’re working toward</h2>
+<p class="sub" data-en="We’re exploring ways to bring more of the investing experience into Onda. These ideas aren’t available in the demo and don’t have a release date." data-es="Estamos explorando cómo sumar más herramientas de inversión a Onda. Estas ideas no están disponibles en la demo y no tienen fecha de lanzamiento.">We’re exploring ways to bring more of the investing experience into Onda. These ideas aren’t available in the demo and don’t have a release date.</p>
 <div class="cards">
-<div class="ncard"><h3><span data-en="Account with verification and sessions" data-es="Cuenta con verificación y sesiones">Account with verification and sessions</span> <span class="soon" data-en="Coming soon" data-es="Próximamente">Coming soon</span></h3><p data-en="Sign-up with email verification and real sessions, so you can come back to the same account. The demo you can open today uses a plain account without verification." data-es="Alta con verificación de email y sesiones propias, para volver a la misma cuenta. La demo que se puede abrir hoy usa una cuenta simple, sin verificación.">Sign-up with email verification and real sessions, so you can come back to the same account. The demo you can open today uses a plain account without verification.</p></div>
-<div class="ncard"><h3><span data-en="Mi Wallet (devnet)" data-es="Mi Wallet (devnet)">Mi Wallet (devnet)</span> <span class="soon" data-en="Coming soon" data-es="Próximamente">Coming soon</span></h3><p data-en="Your own wallet on devnet: address, QR and test balances. Test network only. No mainnet and no real money." data-es="Tu wallet propia en devnet: dirección, QR y saldos de prueba. Solo red de prueba. Sin mainnet y sin dinero real.">Your own wallet on devnet: address, QR and test balances. Test network only. No mainnet and no real money.</p></div>
-<div class="ncard"><h3><span data-en="Receive, with a faucet" data-es="Recibir, con faucet">Receive, with a faucet</span> <span class="soon" data-en="Coming soon" data-es="Próximamente">Coming soon</span></h3><p data-en="A deposit guide for the devnet network and a faucet for test SOL and USDC. The faucet will only show up once execution runs on devnet, and test funds have no value." data-es="Guía de depósito para la red devnet y un faucet para pedir SOL y USDC de prueba. El faucet va a aparecer solo cuando la ejecución corra en devnet, y los fondos de prueba no tienen valor.">A deposit guide for the devnet network and a faucet for test SOL and USDC. The faucet will only show up once execution runs on devnet, and test funds have no value.</p></div>
-<div class="ncard"><h3><span data-en="Send and Swap" data-es="Enviar y swap">Send and Swap</span> <span class="soon" data-en="Coming soon" data-es="Próximamente">Coming soon</span></h3><p data-en="Transfers and swaps between cryptocurrencies, always behind an explicit confirmation and sharing one daily counter. Provisional limit of USD 15, review before opening to the public." data-es="Transferencias y swaps entre cryptos, siempre detrás de una confirmación explícita y con un contador diario compartido; límite provisional de USD 15, revisar antes de abrir al público.">Transfers and swaps between cryptocurrencies, always behind an explicit confirmation and sharing one daily counter. Provisional limit of USD 15, review before opening to the public.</p></div>
+<div class="ncard"><h3 data-en="Verified accounts" data-es="Cuentas verificadas">Verified accounts</h3><p data-en="An account with email verification so you can return to your own space." data-es="Una cuenta con verificación por correo para volver a tu propio espacio.">An account with email verification so you can return to your own space.</p></div>
+<div class="ncard"><h3 data-en="Wallet" data-es="Billetera">Wallet</h3><p data-en="A place to see an address and balances on a test network." data-es="Un lugar donde ver una dirección y saldos en una red de prueba.">A place to see an address and balances on a test network.</p></div>
+<div class="ncard"><h3 data-en="Transfers and swaps" data-es="Transferencias e intercambios">Transfers and swaps</h3><p data-en="Explore sending, receiving and swapping assets in a test environment, with explicit confirmation." data-es="Explorar el envío, la recepción y el intercambio de activos en un entorno de prueba, con confirmación explícita.">Explore sending, receiving and swapping assets in a test environment, with explicit confirmation.</p></div>
+<div class="ncard"><h3 data-en="Shared ideas" data-es="Ideas compartidas">Shared ideas</h3><p data-en="Explore ideas others share and decide for yourself whether to try them." data-es="Explorar ideas que comparten otras personas y decidir por tu cuenta si querés probarlas.">Explore ideas others share and decide for yourself whether to try them.</p></div>
 </div>
-<p class="honest" data-en="These features are work in progress on paper and devnet. Nothing here moves real money, and no release date is promised." data-es="Estas funcionalidades están en desarrollo sobre paper y devnet. Nada de esto mueve dinero real y no hay fecha de publicación prometida.">These features are work in progress on paper and devnet. Nothing here moves real money, and no release date is promised.</p>
+<p class="honest" id="roadmap-limit" data-en="Planning note for future transfers, swaps and copying shared ideas: a shared daily counter, with a provisional limit of USD 15, review before opening to the public. This note is about the roadmap, not the demo purchase." data-es="Nota de planificación para futuras transferencias, intercambios y copia de ideas compartidas: un contador diario común con un límite provisional de USD 15, revisar antes de abrir al público. Esta nota es sobre esos planes, no sobre la compra de la demo.">Planning note for future transfers, swaps and copying shared ideas: a shared daily counter, with a provisional limit of USD 15, review before opening to the public. This note is about the roadmap, not the demo purchase.</p>
 </div></section>
 
 <section id="byoa"><div class="wrap">
-<h2 data-en="Two doors, one gate" data-es="Dos puertas, una compuerta">Two doors, one gate</h2>
-<p class="sub" data-en="Use Onda’s built-in agent or connect your own. Either way, you confirm in Onda." data-es="Usá el agente integrado o conectá el tuyo. En ambos casos, vos confirmás en Onda.">Use Onda’s built-in agent or connect your own. Either way, you confirm in Onda.</p>
-<div class="tablewrap"><table><thead><tr><th data-en="Door" data-es="Puerta">Door</th><th data-en="Agent" data-es="Agente">Agent</th><th data-en="You confirm" data-es="Confirmás">You confirm</th><th data-en="Status" data-es="Estado">Status</th></tr></thead>
-<tbody>
-<tr><td>Onda app</td><td data-en="Onda's agent" data-es="El agente integrado de Onda">Onda's agent</td><td data-en="In Onda, slide to confirm" data-es="En Onda, deslizá para confirmar">In Onda, slide to confirm</td><td><span class="num" style="color:var(--green)" data-en="Account required" data-es="Requiere cuenta">Account required</span></td></tr>
-<tr><td data-en="Your agent (MCP)" data-es="Tu agente (MCP)">Your agent (MCP)</td><td><span data-en="Streamable HTTP + Onda token" data-es="Streamable HTTP + token de Onda">Streamable HTTP + Onda token</span></td><td data-en="In Onda, slide to confirm" data-es="En Onda, deslizá para confirmar">In Onda, slide to confirm</td><td><span style="color:var(--green)" data-en="Manual setup" data-es="Conexión manual">Manual setup</span></td></tr>
-</tbody></table></div>
-<p class="sub" style="margin-top:18px"><span data-en="Connect manually: add the Onda /mcp endpoint and your Onda token to a client that supports Streamable HTTP and bearer authentication. The agent can look up information, request quotes and propose simulated trades. Only you can confirm them in Onda." data-es="Conectá el cliente manualmente: agregá la URL /mcp de Onda y tu token de Onda en un cliente compatible con Streamable HTTP y autenticación bearer. El agente puede consultar información, pedir cotizaciones y proponer operaciones simuladas. Solo vos podés confirmarlas en Onda.">Connect manually: add the Onda /mcp endpoint and your Onda token to a client that supports Streamable HTTP and bearer authentication. The agent can look up information, request quotes and propose simulated trades. Only you can confirm them in Onda.</span> <a class="textlink" href="https://github.com/meschinidino/agent-trading/blob/6c38979ec62b3a121bad87f2946acb06c7b57d45/docs/specs/07-onda-mcp.md#5-onboarding-por-cliente-y-walkthrough" data-en="MCP setup guide (Spanish)" data-es="Guía de conexión MCP">MCP setup guide (Spanish)</a></p>
+<h2 data-en="Connect your own assistant" data-es="Conectá tu propio asistente">Connect your own assistant</h2>
+<p class="sub" data-en="If you already use an MCP-compatible client, you can connect it manually to look up information, request quotes and propose simulated trades. Confirmation still happens in Onda." data-es="Si ya usás un cliente compatible con MCP, podés conectarlo manualmente para consultar información, pedir cotizaciones y proponer operaciones simuladas. La confirmación sigue en Onda.">If you already use an MCP-compatible client, you can connect it manually to look up information, request quotes and propose simulated trades. Confirmation still happens in Onda.</p>
+<p class="sub"><a class="textlink" href="https://github.com/meschinidino/agent-trading/blob/6c38979ec62b3a121bad87f2946acb06c7b57d45/docs/specs/07-onda-mcp.md#5-onboarding-por-cliente-y-walkthrough" data-en="MCP setup guide (Spanish)" data-es="Guía de conexión MCP">MCP setup guide (Spanish)</a></p>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="notice">
-<h3 data-en="Internal demo, execution off" data-es="Demo interna, ejecución apagada">Internal demo, execution off</h3>
-<p data-en="This is an internal demo with execution off (EXECUTION_ENABLED=false). Jupiter provides market quotes; fills in Onda are simulated, so there is no real money, no returns or earnings, and no on-chain transactions. Not financial advice; tokenized stocks carry risk and may be unavailable in your jurisdiction." data-es="Esta es una demo interna con la ejecución apagada (EXECUTION_ENABLED=false). Jupiter provee cotizaciones de mercado; las operaciones en Onda se simulan, así que no hay dinero real, ni rendimientos ni ganancias, ni transacciones en blockchain. No es asesoramiento financiero; las acciones tokenizadas tienen riesgo y pueden no estar disponibles en tu jurisdicción.">This is an internal demo with execution off (EXECUTION_ENABLED=false). Jupiter provides market quotes; fills in Onda are simulated, so there is no real money, no returns or earnings, and no on-chain transactions. Not financial advice; tokenized stocks carry risk and may be unavailable in your jurisdiction.</p>
+<section class="demo-disclaimer" aria-labelledby="demo-disclaimer-title"><div class="wrap"><div class="notice">
+<h2 id="demo-disclaimer-title" data-en="About the demo" data-es="Sobre la demo">About the demo</h2>
+<p data-en="Buys and balances in the demo are simulated. No real money moves and no transactions are sent to a blockchain. This isn’t financial advice. Tokenized assets carry risk and may not be available where you live." data-es="Las compras y los saldos de la demo son simulados. No se mueve dinero real ni se envían transacciones a una blockchain. Esto no es asesoramiento financiero. Los activos tokenizados implican riesgos y pueden no estar disponibles donde vivís.">Buys and balances in the demo are simulated. No real money moves and no transactions are sent to a blockchain. This isn’t financial advice. Tokenized assets carry risk and may not be available where you live.</p>
 </div></div></section>
 </main>
 
 <footer><div class="wrap">
 <div>
-<span><span class="dot" style="display:inline-block"></span> Onda — <span data-en="Simulated investing" data-es="Inversión simulada">Simulated investing</span> · <span data-en="Apache-2.0" data-es="Apache-2.0">Apache-2.0</span></span>
-<p style="margin-top:10px" data-en="Internal demo · PAPER/DEVNET · no real money · execution off (EXECUTION_ENABLED=false)" data-es="Demo interna · PAPER/DEVNET · sin dinero real · ejecución apagada (EXECUTION_ENABLED=false)">Internal demo · PAPER/DEVNET · no real money · execution off (EXECUTION_ENABLED=false)</p>
+<span><span class="dot" aria-hidden="true"></span> Onda</span>
+<span> · <a href="https://github.com/ondagent">github.com/ondagent</a> · Apache-2.0</span>
 </div>
-<span class="net">PAPER · DEVNET</span>
-<span><a href="https://github.com/ondagent">github.com/ondagent</a> · <a href="https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/" data-en="Open demo · account required" data-es="Abrir demo · requiere cuenta">Open demo · account required</a></span>
+<div><a href="https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/" aria-describedby="footer-demo-note" data-en="Explore the demo" data-es="Explorar la demo">Explore the demo</a><p class="demo-note" id="footer-demo-note" data-en="Simulated demo. No real money. Account required." data-es="Demo simulada. Sin dinero real. Requiere cuenta.">Simulated demo. No real money. Account required.</p></div>
 </div></footer>
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let cur=0, playing=false, timer=null;
 const figs=$$('#stageView figure'), steps=$$('.dstep');
-function showStep(i){cur=(i+figs.length)%figs.length;figs.forEach((f,j)=>f.classList.toggle('on',j===cur));steps.forEach((b,j)=>{if(j===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('#capN').textContent=String(cur+1).padStart(2,'0')+' / 05';$('#capText').textContent=steps[cur].querySelector('.t').textContent}
+function showStep(i){cur=(i+figs.length)%figs.length;figs.forEach((f,j)=>{f.classList.toggle('on',j===cur);f.setAttribute('aria-hidden',j!==cur)});steps.forEach((b,j)=>{if(j===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('#capN').textContent=String(cur+1).padStart(2,'0')+' / 05';$('#capText').textContent=steps[cur].querySelector('.t').textContent}
 function stopPlay(){playing=false;if(timer)clearInterval(timer);timer=null;const b=$('#dPlay');b.setAttribute('aria-pressed','false');b.textContent=document.documentElement.lang==='es'?'Reproducir':'Play'}
 function startPlay(){playing=true;const b=$('#dPlay');b.setAttribute('aria-pressed','true');b.textContent=document.documentElement.lang==='es'?'Pausa':'Pause';timer=setInterval(()=>showStep(cur+1),4200)}
 steps.forEach(b=>b.addEventListener('click',()=>{stopPlay();showStep(+b.dataset.step)}));

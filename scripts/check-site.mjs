@@ -8,22 +8,44 @@ const html = readFileSync(join(root, "site/index.html"), "utf8");
 const errors = [];
 const expect = (ok, message) => { if (!ok) errors.push(message); };
 
-expect(html.includes('<h1 data-en="Simulated investing." data-es="Inversión simulada.">Simulated investing.</h1>'), "hero headline 'Simulated investing.' is missing or changed");
 const count = (pattern) => html.split(pattern).length - 1;
-const limitEs = "límite provisional de USD 15, revisar antes de abrir al público";
-const limitEn = "Provisional limit of USD 15, review before opening to the public";
-expect(count(limitEs) === 2, `the provisional limit notice must appear twice in Spanish (found ${count(limitEs)})`);
-expect(count(limitEn) === 2, `the provisional limit notice must appear twice in English (found ${count(limitEn)})`);
-expect(/class="net">PAPER · DEVNET <em/.test(html), "the PAPER · DEVNET badge is missing from the hero");
-const footerHtml = html.slice(html.indexOf("<footer>"), html.indexOf("</footer>"));
-expect(footerHtml.includes('class="net">PAPER · DEVNET</span>'), "the PAPER · DEVNET badge is missing from the footer");
-expect(html.includes("EXECUTION_ENABLED=false"), "the demo must state that execution is off (EXECUTION_ENABLED=false)");
-expect(count('data-en="Coming soon" data-es="Próximamente"') === 4, "pending features must be labelled as coming soon in both languages");
-for (const feature of ["Cuenta con verificación y sesiones", "Mi Wallet (devnet)", "Recibir, con faucet", "Enviar y swap"]) {
-  const at = html.indexOf(feature);
-  const sectionStart = html.lastIndexOf('<section id="next"', at);
-  expect(at > -1 && sectionStart > -1 && at < html.indexOf("</section>", sectionStart), `pending feature missing from the coming-soon section: ${feature}`);
+const heading = html.match(/<h1>(.*?)<\/h1>/s)?.[1] ?? "";
+const hero = html.match(/<div class="wrap hero">.*?<div class="principles">/s)?.[0] ?? "";
+const title = html.match(/<title[^>]*>[^<]+<\/title>/)?.[0] ?? "";
+const roadmap = html.match(/<section id="next">.*?<\/section>/s)?.[0] ?? "";
+const limit = roadmap.match(/<p\b[^>]*id="roadmap-limit"[^>]*>[^<]*<\/p>/)?.[0] ?? "";
+for (const [lang, headline, product, metadata, limitText] of [
+  ["en", ["Invest thoughtfully.", "Stay in control."], "Investing with an AI assistant", ["AI assistant", "explore assets", "investment decision", "stay in control", "simulated", "without real money"], "provisional limit of USD 15, review before opening to the public"],
+  ["es", ["Invertí con criterio.", "Vos tenés el control."], "Inversión con un asistente de IA", ["asistente de IA", "explorar activos", "decisiones de inversión", "mantener el control", "simulada", "sin dinero real"], "límite provisional de USD 15, revisar antes de abrir al público"],
+]) {
+  expect(headline.every((line) => heading.includes(`data-${lang}="${line}"`)), `missing ${lang} hero message`);
+  expect(title.includes(`data-${lang}="Onda — ${product}"`), `missing ${lang} product title`);
+  expect(hero.includes(`data-${lang}="${product}"`), `missing ${lang} product descriptor in the hero`);
+  expect(limit.includes(limitText) && !html.replace(limit, "").includes(limitText), `keep the ${lang} provisional limit only in the roadmap note`);
+  for (const attr of ['name="description"', 'property="og:description"', 'property="og:title"']) {
+    const meta = html.match(new RegExp(`<meta ${attr} [^>]+>`))?.[0] ?? "";
+    const localized = meta.match(new RegExp(`data-${lang}-content="([^"]+)"`))?.[1] ?? "";
+    expect(attr === 'property="og:title"' ? localized === `Onda — ${product}` : metadata.every((word) =>
+      localized.includes(word)), `missing ${lang} positioning or simulation disclosure in ${attr}`);
+    if (lang === "en") expect(meta.endsWith(` content="${localized}">`), `stale English fallback for ${attr}`);
+  }
 }
+expect(count("USD 15") === 3, "the limit must appear only in the localized roadmap note and its English fallback");
+expect(!/PAPER\s*(?:·|\/)\s*DEVNET|EXECUTION_ENABLED/.test(html), "do not surface environment badges or config in the landing copy");
+expect(roadmap.includes('data-en="Not available in the demo" data-es="No disponible en la demo"'), "label the roadmap as unavailable in both languages");
+for (const [en, es] of [["Verified accounts", "Cuentas verificadas"], ["Wallet", "Billetera"], ["Transfers and swaps", "Transferencias e intercambios"], ["Shared ideas", "Ideas compartidas"]]) {
+  expect(roadmap.includes(`data-en="${en}" data-es="${es}"`), `missing roadmap item: ${en}`);
+}
+const demoLinks = [...html.matchAll(/<a [^>]*href="https:\/\/onda\.wonderfulsky-b50ff12c\.eastus\.azurecontainerapps\.io\/"[^>]*>/g)];
+expect(demoLinks.length === 3, "all three demo CTAs must keep the existing destination");
+for (const [link] of demoLinks) {
+  const noteId = link.match(/aria-describedby="([^"]+)"/)?.[1];
+  const note = html.match(new RegExp(`<p class="demo-note" id="${noteId}"[^>]*>`))?.[0] ?? "";
+  expect(link.includes('data-en="Explore the demo" data-es="Explorar la demo"'), "use the bilingual demo CTA");
+  expect(/data-en="[^"]*simulated[^"]*no real money/i.test(note) && /data-es="[^"]*simulada[^"]*sin dinero real/i.test(note), "each demo CTA must describe the simulation in both languages");
+}
+expect(html.includes('id="demo-disclaimer-title"') && html.includes("No real money moves and no transactions are sent to a blockchain.") &&
+  html.includes("No se mueve dinero real ni se envían transacciones a una blockchain."), "keep the demo's no-execution disclaimer in both languages");
 expect(!/US\$25|US\$50/.test(html), "stale US$25/US$50 limits are still in the copy");
 for (const suffix of ["", "-alt", "-label", "-content", "-src"]) {
   const en = count(`data-en${suffix}="`), es = count(`data-es${suffix}="`);

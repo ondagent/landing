@@ -1,6 +1,12 @@
 # Changelog
 
-Release notes for `ondagent/landing` (Spanish, the project's working language). **Version: 0.3.0**. The landing page was developed in the original monorepo (`meschinidino/agent-trading`), whose release numbers (0.3.0 to 0.5.5 for the landing work below) belonged to the whole product, not to the landing; its own line starts here at 0.1.0 and is not derived from them.
+Release notes for `ondagent/landing` (Spanish, the project's working language). **Version: 0.4.0**. The landing page was developed in the original monorepo (`meschinidino/agent-trading`), whose release numbers (0.3.0 to 0.5.5 for the landing work below) belonged to the whole product, not to the landing; its own line starts here at 0.1.0 and is not derived from them.
+
+## [0.4.0] - 2026-12-02
+
+### Changed
+- El titular, el hero y los metadatos ES/EN presentan a Onda como un asistente de IA para explorar activos, entender decisiones de inversión y mantener el control.
+- El CTA conserva su destino y aclara que la demo es simulada y no usa dinero real. La visión del producto queda en una sección aparte, con el límite provisional aclarado únicamente para los planes de transferencias, intercambios y copia de ideas compartidas.
 
 ## [0.3.0] - 2026-12-02
 
