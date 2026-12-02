@@ -152,7 +152,7 @@ footer .dot{display:inline-block}
 <div class="demo">
 <div>
 <div class="demo-steps" role="group" aria-label="Demo steps" data-en-label="Demo steps" data-es-label="Pasos de la demo">
-<button class="dstep" type="button" data-step="0" aria-current="step"><span class="n">01</span><span class="t" data-en="Ask for a simulated buy in Spanish." data-es="Pedí una compra simulada en español.">Ask for a simulated buy in Spanish.</span></button>
+<button class="dstep" type="button" data-step="0" aria-current="step"><span class="n">01</span><span class="t" data-en="Ask Onda for a simulated buy." data-es="Pedile a Onda una compra simulada.">Ask Onda for a simulated buy.</span></button>
 <button class="dstep" type="button" data-step="1"><span class="n">02</span><span class="t" data-en="See the Jupiter quote captured for the demo." data-es="Mirá la cotización de Jupiter registrada para la demo.">See the Jupiter quote captured for the demo.</span></button>
 <button class="dstep" type="button" data-step="2"><span class="n">03</span><span class="t" data-en="Review the proposal before confirming." data-es="Revisá la propuesta antes de confirmar.">Review the proposal before confirming.</span></button>
 <button class="dstep" type="button" data-step="3"><span class="n">04</span><span class="t" data-en="Slide in Onda to confirm the simulation." data-es="Deslizá en Onda para confirmar la simulación.">Slide in Onda to confirm the simulation.</span></button>
@@ -160,10 +160,10 @@ footer .dot{display:inline-block}
 </div>
 <div class="demo-controls">
 <button class="dbtn" id="dPrev" type="button" data-en="← Prev" data-es="← Anterior">← Prev</button>
-<button class="dbtn" id="dPlay" type="button" aria-pressed="false" data-en="Play" data-es="Reproducir">Play</button>
+<button class="dbtn" id="dPlay" type="button" data-en-play="Play" data-es-play="Reproducir" data-en-pause="Pause" data-es-pause="Pausar">Play</button>
 <button class="dbtn" id="dNext" type="button" data-en="Next →" data-es="Siguiente →">Next →</button>
 </div>
-<p class="honest" data-en="Illustrative screenshots from a simulated trade. The quote shown is from that run, not a current price." data-es="Capturas ilustrativas de una operación simulada. La cotización es de ese recorrido; no es el precio actual.">Illustrative screenshots from a simulated trade. The quote shown is from that run, not a current price.</p>
+<p class="honest" data-en="These screenshots show a simulated trade with no real money. The Jupiter quote was captured for this demo; it isn't a live price." data-es="Estas capturas muestran una operación simulada, sin dinero real. La cotización de Jupiter se registró para esta demo; no es un precio en vivo.">These screenshots show a simulated trade with no real money. The Jupiter quote was captured for this demo; it isn't a live price.</p>
 </div>
 <div class="stage" id="stage">
 <div class="chrome"><i></i><i></i><i></i><span data-en="onda — simulated trade screenshot" data-es="onda — captura de una operación simulada">onda — simulated trade screenshot</span></div>
@@ -171,10 +171,10 @@ footer .dot{display:inline-block}
 <figure class="on"><img src="assets/en/step1-ask.png" data-en-src="assets/en/step1-ask.png" data-es-src="assets/es/step1-ask.png" data-en-alt="Onda chat and a simulated proposal for 10 USDC of SPYx" data-es-alt="Chat de Onda y propuesta simulada de 10 USDC de SPYx" alt="Onda chat and a simulated proposal for 10 USDC of SPYx"></figure>
 <figure class="qp" aria-hidden="true"><img src="assets/en/step2-quote.png" data-en-src="assets/en/step2-quote.png" data-es-src="assets/es/step2-quote.png" data-en-alt="Onda swap panels showing 10 USDC to SPYx at the Jupiter quote captured for the demo" data-es-alt="Paneles del swap de Onda: 10 USDC a SPYx a la cotización de Jupiter registrada para la demo" alt="Onda swap panels showing 10 USDC to SPYx at the Jupiter quote captured for the demo" loading="lazy"></figure>
 <figure aria-hidden="true"><img src="assets/en/step3-confirm.png" data-en-src="assets/en/step3-confirm.png" data-es-src="assets/es/step3-confirm.png" data-en-alt="Onda confirmation card: proposal terms and slide-to-confirm before simulation" data-es-alt="Tarjeta de confirmación de Onda: términos de la propuesta y control de confirmación antes de simular" alt="Onda confirmation card: proposal terms and slide-to-confirm before simulation" loading="lazy"></figure>
-<figure aria-hidden="true"><img src="assets/en/step4-slide.png" data-en-src="assets/en/step4-slide.png" data-es-src="assets/es/step4-slide.png" data-en-alt="Onda confirmation card with the slide-to-sign knob mid-gesture" data-es-alt="Tarjeta de confirmación de Onda con el knob de deslizar para firmar a mitad del gesto" alt="Onda confirmation card with the slide-to-sign knob mid-gesture" loading="lazy"></figure>
+<figure aria-hidden="true"><img src="assets/en/step4-slide.png" data-en-src="assets/en/step4-slide.png" data-es-src="assets/es/step4-slide.png" data-en-alt="Onda confirmation card with the slider halfway through confirming the simulation" data-es-alt="Tarjeta de confirmación de Onda con el control deslizante a mitad de recorrido para confirmar la simulación" alt="Onda confirmation card with the slider halfway through confirming the simulation" loading="lazy"></figure>
 <figure aria-hidden="true"><img src="assets/en/step5-receipt.png" data-en-src="assets/en/step5-receipt.png" data-es-src="assets/es/step5-receipt.png" data-en-alt="Onda receipt showing the simulated SPYx credit and the quote used" data-es-alt="Recibo de Onda con la acreditación simulada de SPYx y la cotización utilizada" alt="Onda receipt showing the simulated SPYx credit and the quote used" loading="lazy"></figure>
 </div>
-<div class="stage-cap"><span class="n" id="capN">01 / 05</span><p id="capText">Ask for a simulated buy in Spanish.</p></div>
+<div class="stage-cap"><span class="n" id="capN">01 / 05</span><p id="capText">Ask Onda for a simulated buy.</p></div>
 </div>
 </div>
 </div></section>
@@ -226,18 +226,18 @@ footer .dot{display:inline-block}
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let cur=0, playing=false, timer=null;
+let cur=0, timer=null;
 const figs=$$('#stageView figure'), steps=$$('.dstep');
-function showStep(i){cur=(i+figs.length)%figs.length;figs.forEach((f,j)=>{f.classList.toggle('on',j===cur);f.setAttribute('aria-hidden',j!==cur)});steps.forEach((b,j)=>{if(j===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('#capN').textContent=String(cur+1).padStart(2,'0')+' / 05';$('#capText').textContent=steps[cur].querySelector('.t').textContent}
-function stopPlay(){playing=false;if(timer)clearInterval(timer);timer=null;const b=$('#dPlay');b.setAttribute('aria-pressed','false');b.textContent=document.documentElement.lang==='es'?'Reproducir':'Play'}
-function startPlay(){playing=true;const b=$('#dPlay');b.setAttribute('aria-pressed','true');b.textContent=document.documentElement.lang==='es'?'Pausa':'Pause';timer=setInterval(()=>showStep(cur+1),4200)}
+function showStep(i){cur=(i+steps.length)%steps.length;figs.forEach((f,j)=>{f.classList.toggle('on',j===cur);f.setAttribute('aria-hidden',j!==cur)});steps.forEach((b,j)=>{if(j===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('#capN').textContent=steps[cur].querySelector('.n').textContent+' / '+String(steps.length).padStart(2,'0');$('#capText').textContent=steps[cur].querySelector('.t').textContent}
+function updatePlayLabel(){const b=$('#dPlay');b.textContent=b.dataset[document.documentElement.lang+(timer===null?'Play':'Pause')]}
+function stopPlay(){clearInterval(timer);timer=null;updatePlayLabel()}
 steps.forEach(b=>b.addEventListener('click',()=>{stopPlay();showStep(+b.dataset.step)}));
 $('#dPrev').onclick=()=>{stopPlay();showStep(cur-1)};
 $('#dNext').onclick=()=>{stopPlay();showStep(cur+1)};
-$('#dPlay').onclick=()=>playing?stopPlay():startPlay();
+$('#dPlay').onclick=()=>{if(timer!==null){stopPlay();return}timer=setInterval(()=>showStep(cur+1),4200);updatePlayLabel()};
 $('#stage').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stopPlay();showStep(cur+1)}if(e.key==='ArrowLeft'){stopPlay();showStep(cur-1)}});
-$('#stage').addEventListener('pointerenter',()=>{if(playing)stopPlay()});
-function setLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{e.textContent=e.dataset[l]});document.querySelectorAll('[data-en-content]').forEach(e=>{e.content=e.dataset[l+'Content']});document.querySelectorAll('[data-en-src]').forEach(e=>{e.src=e.dataset[l+'Src']});document.querySelectorAll('[data-en-label]').forEach(e=>{e.setAttribute('aria-label',e.dataset[l+'Label'])});document.querySelectorAll('[data-en-alt]').forEach(e=>{e.alt=e.dataset[l+'Alt']});$('#len').setAttribute('aria-pressed',l==='en');$('#les').setAttribute('aria-pressed',l==='es');try{localStorage.setItem('onda-lang',l)}catch(e){} showStep(cur); if(playing){$('#dPlay').textContent=l==='es'?'Pausa':'Pause'} updateSliderLabel() }
+$('#stage').addEventListener('pointerenter',()=>{if(timer!==null)stopPlay()});
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(e=>{e.textContent=e.dataset[l]});document.querySelectorAll('[data-en-content]').forEach(e=>{e.content=e.dataset[l+'Content']});document.querySelectorAll('[data-en-src]').forEach(e=>{e.src=e.dataset[l+'Src']});document.querySelectorAll('[data-en-label]').forEach(e=>{e.setAttribute('aria-label',e.dataset[l+'Label'])});document.querySelectorAll('[data-en-alt]').forEach(e=>{e.alt=e.dataset[l+'Alt']});$('#len').setAttribute('aria-pressed',l==='en');$('#les').setAttribute('aria-pressed',l==='es');try{localStorage.setItem('onda-lang',l)}catch(e){} showStep(cur);updatePlayLabel();updateSliderLabel() }
 $('#len').onclick=()=>setLang('en');$('#les').onclick=()=>setLang('es');
 try{if(localStorage.getItem('onda-lang')==='es')setLang('es')}catch(e){}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ /* autoplay stays off until the visitor presses Play */ }
