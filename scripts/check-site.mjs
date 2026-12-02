@@ -9,6 +9,26 @@ const errors = [];
 const expect = (ok, message) => { if (!ok) errors.push(message); };
 
 expect(html.includes('<h1 data-en="Simulated investing." data-es="Inversión simulada.">Simulated investing.</h1>'), "hero headline 'Simulated investing.' is missing or changed");
+const count = (pattern) => html.split(pattern).length - 1;
+const limitEs = "límite provisional de USD 15, revisar antes de abrir al público";
+const limitEn = "Provisional limit of USD 15, review before opening to the public";
+expect(count(limitEs) === 2, `the provisional limit notice must appear twice in Spanish (found ${count(limitEs)})`);
+expect(count(limitEn) === 2, `the provisional limit notice must appear twice in English (found ${count(limitEn)})`);
+expect(/class="net">PAPER · DEVNET <em/.test(html), "the PAPER · DEVNET badge is missing from the hero");
+const footerHtml = html.slice(html.indexOf("<footer>"), html.indexOf("</footer>"));
+expect(footerHtml.includes('class="net">PAPER · DEVNET</span>'), "the PAPER · DEVNET badge is missing from the footer");
+expect(html.includes("EXECUTION_ENABLED=false"), "the demo must state that execution is off (EXECUTION_ENABLED=false)");
+expect(count('data-en="Coming soon" data-es="Próximamente"') === 4, "pending features must be labelled as coming soon in both languages");
+for (const feature of ["Cuenta con verificación y sesiones", "Mi Wallet (devnet)", "Recibir, con faucet", "Enviar y swap"]) {
+  const at = html.indexOf(feature);
+  const sectionStart = html.lastIndexOf('<section id="next"', at);
+  expect(at > -1 && sectionStart > -1 && at < html.indexOf("</section>", sectionStart), `pending feature missing from the coming-soon section: ${feature}`);
+}
+expect(!/US\$25|US\$50/.test(html), "stale US$25/US$50 limits are still in the copy");
+for (const suffix of ["", "-alt", "-label", "-content", "-src"]) {
+  const en = count(`data-en${suffix}="`), es = count(`data-es${suffix}="`);
+  expect(en === es, `unpaired data-en${suffix}/data-es${suffix}: ${en} vs ${es}`);
+}
 expect(html.includes('<link rel="canonical" href="https://onda-25v.pages.dev/">'), "canonical URL must name the verified provisional landing");
 expect(!html.includes("onda.pages.dev"), "unrelated Pages host found in site/index.html");
 expect(/<html[^>]*lang="/.test(html), "<html> needs a lang attribute");

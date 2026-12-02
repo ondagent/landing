@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Onda — Simulated investing" data-es="Onda — Inversión simulada">Onda — Simulated investing</title>
-<meta name="description" data-en-content="Practice buying tokenized stocks and ETFs with Onda. Review Jupiter market quotes and confirm simulated trades. No real money; demo account required." data-es-content="Practicá la compra de acciones y ETF tokenizados con Onda. Revisá cotizaciones de Jupiter y confirmá operaciones simuladas. Sin dinero real; requiere cuenta." content="Practice buying tokenized stocks and ETFs with Onda. Review Jupiter market quotes and confirm simulated trades. No real money; demo account required.">
+<meta name="description" data-en-content="Internal demo of Onda, a natural-language agent for simulated investing in tokenized stocks and ETFs on PAPER/DEVNET. Jupiter quotes, simulated fills, execution off. No real money." data-es-content="Demo interna de Onda, un agente en lenguaje natural para inversión simulada en acciones y ETF tokenizados en PAPER/DEVNET. Cotizaciones de Jupiter, operaciones simuladas y ejecución apagada. Sin dinero real." content="Internal demo of Onda, a natural-language agent for simulated investing in tokenized stocks and ETFs on PAPER/DEVNET. Jupiter quotes, simulated fills, execution off. No real money.">
 <meta property="og:title" data-en-content="Onda — Simulated investing" data-es-content="Onda — Inversión simulada" content="Onda — Simulated investing">
-<meta property="og:description" data-en-content="Practice buying tokenized stocks and ETFs with Onda. Review Jupiter market quotes and confirm simulated trades. No real money; demo account required." data-es-content="Practicá la compra de acciones y ETF tokenizados con Onda. Revisá cotizaciones de Jupiter y confirmá operaciones simuladas. Sin dinero real; requiere cuenta." content="Practice buying tokenized stocks and ETFs with Onda. Review Jupiter market quotes and confirm simulated trades. No real money; demo account required.">
+<meta property="og:description" data-en-content="Internal demo of Onda, a natural-language agent for simulated investing in tokenized stocks and ETFs on PAPER/DEVNET. Jupiter quotes, simulated fills, execution off. No real money." data-es-content="Demo interna de Onda, un agente en lenguaje natural para inversión simulada en acciones y ETF tokenizados en PAPER/DEVNET. Cotizaciones de Jupiter, operaciones simuladas y ejecución apagada. Sin dinero real." content="Internal demo of Onda, a natural-language agent for simulated investing in tokenized stocks and ETFs on PAPER/DEVNET. Jupiter quotes, simulated fills, execution off. No real money.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onda-25v.pages.dev/">
 <meta property="og:image" data-en-content="https://onda-25v.pages.dev/assets/en/step3-confirm.png" data-es-content="https://onda-25v.pages.dev/assets/es/step3-confirm.png" content="https://onda-25v.pages.dev/assets/en/step3-confirm.png">
@@ -25,6 +25,17 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,11,13,.88);backdrop-f
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;text-decoration:none}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--lime)}
 .pill{font-size:12px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.net{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--lime);border:1px solid rgba(168,194,86,.45);background:rgba(168,194,86,.08);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.net::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.net em{font-style:normal;font-weight:400;letter-spacing:0;color:var(--muted);font-size:12.5px}
+.hero .net{margin-bottom:18px;white-space:normal;flex-wrap:wrap;max-width:100%;align-items:flex-start;row-gap:3px}
+.hero .net::before{margin-top:5px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.ncard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.ncard h3{font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ncard p{font-size:14px;color:var(--muted)}
+.soon{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(227,179,65,.4);border-radius:999px;padding:2px 9px}
+footer .net{font-size:11px}
 .bar nav{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:13.5px;color:var(--muted)}
 .bar nav a{text-decoration:none}.bar nav a:hover{color:var(--text)}
 .lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
@@ -100,17 +111,18 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);f
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:#cfd4da}
 .tablewrap{overflow-x:auto}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px}.grid2{grid-template-columns:1fr}.bar nav a.hide{display:none}.pill{display:none}.bar{gap:10px}.bar nav{gap:10px}table{min-width:560px}.demo{grid-template-columns:minmax(0,1fr)}.demo-steps{flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.dstep{flex:0 0 210px}.demo-controls{margin-top:0}.stage-view{height:118vw}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px}.grid2{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.bar nav a.hide{display:none}.pill{display:none}.bar{gap:10px}.bar nav{gap:10px}table{min-width:560px}footer .wrap{flex-direction:column;gap:12px}.demo{grid-template-columns:minmax(0,1fr)}.demo-steps{flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.dstep{flex:0 0 210px}.demo-controls{margin-top:0}.stage-view{height:118vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage-view figure{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#"><span class="dot"></span>Onda</a>
-<span class="pill" data-en="Simulated trading" data-es="Trading simulado">Simulated trading</span>
+<span class="pill">PAPER · DEVNET</span>
 <nav>
 <a class="hide" href="#demo" data-en="Demo" data-es="Demo">Demo</a>
 <a class="hide" href="#gate" data-en="The gate" data-es="La compuerta">The gate</a>
+<a class="hide" href="#next" data-en="Coming next" data-es="Lo que viene">Coming next</a>
 <a class="hide" href="#byoa" data-en="Two doors" data-es="Dos puertas">Two doors</a>
 <span class="lang" role="group" aria-label="Language" data-en-label="Language" data-es-label="Idioma"><button id="len" aria-pressed="true">EN</button><button id="les" aria-pressed="false">ES</button></span>
 <a class="btn small" aria-describedby="demo-requirements" href="https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/" data-en="Open demo" data-es="Abrir demo">Open demo</a>
@@ -119,13 +131,14 @@ footer a{color:#cfd4da}
 <main>
 <div class="wrap hero">
 <div>
+<span class="net">PAPER · DEVNET <em data-en="no real money · execution off" data-es="sin dinero real · ejecución apagada">no real money · execution off</em></span>
 <h1 data-en="Simulated investing." data-es="Inversión simulada.">Simulated investing.</h1>
-<p class="lede" data-en="Ask Onda to simulate buying US$10 of SPYx. The chat takes orders in Spanish (es-AR). Review the Jupiter quote, then slide to confirm." data-es="Pedile a Onda que simule una compra de US$10 de SPYx. El chat recibe órdenes en español (es-AR). Revisá la cotización de Jupiter y deslizá para confirmar.">Ask Onda to simulate buying US$10 of SPYx. The chat takes orders in Spanish (es-AR). Review the Jupiter quote, then slide to confirm.</p>
+<p class="lede" data-en="Ask Onda to simulate buying USD 10 of SPYx. The chat takes orders in Spanish (es-AR). Review the Jupiter quote, then slide to confirm." data-es="Pedile a Onda que simule una compra de USD 10 de SPYx. El chat recibe órdenes en español (es-AR). Revisá la cotización de Jupiter y deslizá para confirmar.">Ask Onda to simulate buying USD 10 of SPYx. The chat takes orders in Spanish (es-AR). Review the Jupiter quote, then slide to confirm.</p>
 <div class="cta">
 <a class="btn" href="https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/" data-en="Open demo · account required" data-es="Abrir demo · requiere cuenta">Open demo · account required</a>
 <a class="textlink" href="https://github.com/ondagent" data-en="Read the code" data-es="Ver el código">Read the code</a>
 </div>
-<p class="fine" id="demo-requirements" data-en="Demo account required · no real money · not financial advice" data-es="Requiere cuenta · sin dinero real · no es asesoramiento financiero">Demo account required · no real money · not financial advice</p>
+<p class="fine" id="demo-requirements" data-en="Internal demo · account required · no real money · execution off (EXECUTION_ENABLED=false) · not financial advice" data-es="Demo interna · requiere cuenta · sin dinero real · ejecución apagada (EXECUTION_ENABLED=false) · no es asesoramiento financiero">Internal demo · account required · no real money · execution off (EXECUTION_ENABLED=false) · not financial advice</p>
 </div>
 <div>
 <div class="frame"><div class="chrome"><i></i><i></i><i></i><span data-en="onda — simulated proposal" data-es="onda — propuesta simulada">onda — simulated proposal</span></div><img id="heroShot" src="assets/en/step3-confirm.png" data-en-src="assets/en/step3-confirm.png" data-es-src="assets/es/step3-confirm.png" data-en-alt="Onda confirmation card for a 10 USDC simulated buy of SPYx, with slide-to-sign" data-es-alt="Tarjeta de confirmación de Onda para una compra simulada de 10 USDC de SPYx, con deslizar para firmar" alt="Onda confirmation card for a 10 USDC simulated buy of SPYx, with slide-to-sign" width="1760" height="1180"></div>
@@ -177,12 +190,25 @@ footer a{color:#cfd4da}
 <ul class="tight">
 <li data-en="One pending proposal at a time. Expires in ≤60s." data-es="Una propuesta pendiente por vez. Vence en ≤60s.">One pending proposal at a time. Expires in ≤60s.</li>
 <li data-en="A “yes” in chat is never a signature." data-es="Un «sí» en el chat nunca es una firma.">A “yes” in chat is never a signature.</li>
-<li data-en="Simulation limits: US$25 per proposal and US$50 per day." data-es="Topes de simulación: US$25 por propuesta y US$50 por día.">Simulation limits: US$25 per proposal and US$50 per day.</li>
+<li data-en="When transfers, swaps and copy-sharing ship, they will share one daily counter: provisional limit of USD 15, review before opening to the public." data-es="Cuando lleguen transferencias, swaps y copy-sharing, van a compartir un mismo contador diario; límite provisional de USD 15, revisar antes de abrir al público.">When transfers, swaps and copy-sharing ship, they will share one daily counter: provisional limit of USD 15, review before opening to the public.</li>
 </ul></div>
 <div class="card"><h3 data-en="Try the gesture" data-es="Probá el gesto">Try the gesture</h3>
 <p data-en="Drag to the end to practice. This slider doesn’t place an order." data-es="Arrastrá hasta el final para practicar. Este control no envía ninguna orden.">Drag to the end to practice. This slider doesn’t place an order.</p>
 <div class="slider" id="slider" role="slider" aria-label="Practice confirmation" data-en-label="Practice confirmation" data-es-label="Practicá la confirmación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div><div class="label" id="slabel" data-en="Slide to confirm · practice only" data-es="Deslizá para confirmar · solo práctica">Slide to confirm · practice only</div><div class="thumb" id="thumb">→</div></div>
 </div></div></div></section>
+
+<section id="next"><div class="wrap">
+<span class="net">PAPER · DEVNET</span>
+<h2 style="margin-top:14px" data-en="In preparation, not available yet" data-es="En preparación, todavía sin habilitar">In preparation, not available yet</h2>
+<p class="sub" data-en="Accounts with verification and sessions, Mi Wallet, Receive and Send/Swap are being built on devnet and paper. None of them is enabled in the public demo: what you can try today is a simulated buy against a simulated balance." data-es="La cuenta con verificación y sesiones, Mi Wallet, Recibir y Enviar/Swap se están construyendo en devnet y paper. Ninguna está habilitada en la demo pública: lo que podés probar hoy es una compra simulada contra un saldo simulado de la demo.">Accounts with verification and sessions, Mi Wallet, Receive and Send/Swap are being built on devnet and paper. None of them is enabled in the public demo: what you can try today is a simulated buy against a simulated balance.</p>
+<div class="cards">
+<div class="ncard"><h3><span data-en="Account with verification and sessions" data-es="Cuenta con verificación y sesiones">Account with verification and sessions</span> <span class="soon" data-en="Coming soon" data-es="Próximamente">Coming soon</span></h3><p data-en="Sign-up with email verification and real sessions, so you can come back to the same account. The demo you can open today uses a plain account without verification." data-es="Alta con verificación de email y sesiones propias, para volver a la misma cuenta. La demo que se puede abrir hoy usa una cuenta simple, sin verificación.">Sign-up with email verification and real sessions, so you can come back to the same account. The demo you can open today uses a plain account without verification.</p></div>
+<div class="ncard"><h3><span data-en="Mi Wallet (devnet)" data-es="Mi Wallet (devnet)">Mi Wallet (devnet)</span> <span class="soon" data-en="Coming soon" data-es="Próximamente">Coming soon</span></h3><p data-en="Your own wallet on devnet: address, QR and test balances. Test network only. No mainnet and no real money." data-es="Tu wallet propia en devnet: dirección, QR y saldos de prueba. Solo red de prueba. Sin mainnet y sin dinero real.">Your own wallet on devnet: address, QR and test balances. Test network only. No mainnet and no real money.</p></div>
+<div class="ncard"><h3><span data-en="Receive, with a faucet" data-es="Recibir, con faucet">Receive, with a faucet</span> <span class="soon" data-en="Coming soon" data-es="Próximamente">Coming soon</span></h3><p data-en="A deposit guide for the devnet network and a faucet for test SOL and USDC. The faucet will only show up once execution runs on devnet, and test funds have no value." data-es="Guía de depósito para la red devnet y un faucet para pedir SOL y USDC de prueba. El faucet va a aparecer solo cuando la ejecución corra en devnet, y los fondos de prueba no tienen valor.">A deposit guide for the devnet network and a faucet for test SOL and USDC. The faucet will only show up once execution runs on devnet, and test funds have no value.</p></div>
+<div class="ncard"><h3><span data-en="Send and Swap" data-es="Enviar y swap">Send and Swap</span> <span class="soon" data-en="Coming soon" data-es="Próximamente">Coming soon</span></h3><p data-en="Transfers and swaps between cryptocurrencies, always behind an explicit confirmation and sharing one daily counter. Provisional limit of USD 15, review before opening to the public." data-es="Transferencias y swaps entre cryptos, siempre detrás de una confirmación explícita y con un contador diario compartido; límite provisional de USD 15, revisar antes de abrir al público.">Transfers and swaps between cryptocurrencies, always behind an explicit confirmation and sharing one daily counter. Provisional limit of USD 15, review before opening to the public.</p></div>
+</div>
+<p class="honest" data-en="These features are work in progress on paper and devnet. Nothing here moves real money, and no release date is promised." data-es="Estas funcionalidades están en desarrollo sobre paper y devnet. Nada de esto mueve dinero real y no hay fecha de publicación prometida.">These features are work in progress on paper and devnet. Nothing here moves real money, and no release date is promised.</p>
+</div></section>
 
 <section id="byoa"><div class="wrap">
 <h2 data-en="Two doors, one gate" data-es="Dos puertas, una compuerta">Two doors, one gate</h2>
@@ -196,13 +222,17 @@ footer a{color:#cfd4da}
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="notice">
-<h3 data-en="Simulated trading demo" data-es="Demo de trading simulado">Simulated trading demo</h3>
-<p data-en="Jupiter provides market quotes. Fills in Onda are simulated: no real money and no on-chain transactions. Not financial advice; tokenized stocks carry risk and may be unavailable in your jurisdiction." data-es="Jupiter provee cotizaciones de mercado. Las operaciones en Onda se simulan: no usan dinero real ni generan transacciones en blockchain. No es asesoramiento financiero; las acciones tokenizadas tienen riesgo y pueden no estar disponibles en tu jurisdicción.">Jupiter provides market quotes. Fills in Onda are simulated: no real money and no on-chain transactions. Not financial advice; tokenized stocks carry risk and may be unavailable in your jurisdiction.</p>
+<h3 data-en="Internal demo, execution off" data-es="Demo interna, ejecución apagada">Internal demo, execution off</h3>
+<p data-en="This is an internal demo with execution off (EXECUTION_ENABLED=false). Jupiter provides market quotes; fills in Onda are simulated, so there is no real money, no returns or earnings, and no on-chain transactions. Not financial advice; tokenized stocks carry risk and may be unavailable in your jurisdiction." data-es="Esta es una demo interna con la ejecución apagada (EXECUTION_ENABLED=false). Jupiter provee cotizaciones de mercado; las operaciones en Onda se simulan, así que no hay dinero real, ni rendimientos ni ganancias, ni transacciones en blockchain. No es asesoramiento financiero; las acciones tokenizadas tienen riesgo y pueden no estar disponibles en tu jurisdicción.">This is an internal demo with execution off (EXECUTION_ENABLED=false). Jupiter provides market quotes; fills in Onda are simulated, so there is no real money, no returns or earnings, and no on-chain transactions. Not financial advice; tokenized stocks carry risk and may be unavailable in your jurisdiction.</p>
 </div></div></section>
 </main>
 
 <footer><div class="wrap">
+<div>
 <span><span class="dot" style="display:inline-block"></span> Onda — <span data-en="Simulated investing" data-es="Inversión simulada">Simulated investing</span> · <span data-en="Apache-2.0" data-es="Apache-2.0">Apache-2.0</span></span>
+<p style="margin-top:10px" data-en="Internal demo · PAPER/DEVNET · no real money · execution off (EXECUTION_ENABLED=false)" data-es="Demo interna · PAPER/DEVNET · sin dinero real · ejecución apagada (EXECUTION_ENABLED=false)">Internal demo · PAPER/DEVNET · no real money · execution off (EXECUTION_ENABLED=false)</p>
+</div>
+<span class="net">PAPER · DEVNET</span>
 <span><a href="https://github.com/ondagent">github.com/ondagent</a> · <a href="https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/" data-en="Open demo · account required" data-es="Abrir demo · requiere cuenta">Open demo · account required</a></span>
 </div></footer>
 

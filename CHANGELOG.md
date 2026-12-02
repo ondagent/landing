@@ -1,6 +1,15 @@
 # Changelog
 
-Release notes for `ondagent/landing` (Spanish, the project's working language). **Version: 0.2.1**. The landing page was developed in the original monorepo (`meschinidino/agent-trading`), whose release numbers (0.3.0 to 0.5.5 for the landing work below) belonged to the whole product, not to the landing; its own line starts here at 0.1.0 and is not derived from them.
+Release notes for `ondagent/landing` (Spanish, the project's working language). **Version: 0.3.0**. The landing page was developed in the original monorepo (`meschinidino/agent-trading`), whose release numbers (0.3.0 to 0.5.5 for the landing work below) belonged to the whole product, not to the landing; its own line starts here at 0.1.0 and is not derived from them.
+
+## [0.3.0] - 2026-12-02
+
+### Changed
+- La landing ES/EN separa lo que existe de lo que se está construyendo: la cuenta con verificación y sesiones, Mi Wallet devnet, Recibir con faucet y Enviar/Swap aparecen como **próximamente**, en una sección propia, y se aclara que la demo pública solo ofrece la compra simulada contra saldo de paper.
+- Badge **PAPER · DEVNET** visible en el hero (con «sin dinero real · ejecución apagada») y en el pie, además del pill del encabezado.
+- El límite de monto pasa a la nota exacta de Anexo B.1: «límite provisional de USD 15, revisar antes de abrir al público», aplicado a transferencias, swaps y copy-sharing sobre un mismo contador diario. Se eliminan los topes US$25/US$50.
+- El aviso deja de ser «demo de trading simulado» y pasa a **demo interna con ejecución apagada (`EXECUTION_ENABLED=false`)**: sin dinero real, sin rendimientos ni ganancias, sin transacciones en blockchain.
+- `scripts/check-site.mjs` valida las dos notas del límite, el badge de red, el aviso de ejecución apagada, el estado «próximamente» en ambos idiomas y que no queden los topes viejos.
 
 ## [0.2.1]
 
