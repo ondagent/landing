@@ -4,7 +4,7 @@
 
 Este repositorio contiene la landing de Onda. Onda está construyendo un asistente de IA para explorar activos, entender decisiones de inversión y mantener el control. La demo requiere cuenta y no usa dinero real. La página es estática (`site/index.html` y `site/assets/`), sin build ni dependencias; solo el workflow de deploy usa un token de Cloudflare (ver [`DEPLOY.md`](DEPLOY.md)).
 
-**Versión 0.4.0** · [Landing provisional](https://onda-25v.pages.dev/) · [App de la demo](https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/)
+**Versión 0.5.0** · [Landing provisional](https://onda-25v.pages.dev/) · [App de la demo](https://onda.wonderfulsky-b50ff12c.eastus.azurecontainerapps.io/)
 
 ## Cómo se relacionan los tres repositorios
 
@@ -14,7 +14,7 @@ Onda vivía en un monorepo (`meschinidino/agent-trading`, último commit `6c3897
 | --- | --- | --- |
 | [`ondagent/api`](https://github.com/ondagent/api) | Backend Go, API Node de rollback, Dockerfiles, deploy, specs y el contrato versionado | 0.13.1 |
 | [`ondagent/web`](https://github.com/ondagent/web) | Cliente web (la app de la que salen las capturas de la landing) | 0.13.1 |
-| [`ondagent/landing`](https://github.com/ondagent/landing) (este) | Esta página estática y su config de Cloudflare Pages | 0.4.0 |
+| [`ondagent/landing`](https://github.com/ondagent/landing) (este) | Esta página estática y su config de Cloudflare Pages | 0.5.0 |
 
 La landing no depende en código de los otros dos: enlaza a la app en vivo y sus capturas son capturas directas de la app real (se recapturan corriendo `ondagent/web` contra `ondagent/api`; ver [`site/README.md`](site/README.md)). Se versiona por separado desde 0.1.0 en este repo (la página salió en el monorepo dentro de su línea 0.3.x, ver el [CHANGELOG](CHANGELOG.md)).
 

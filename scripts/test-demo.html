@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Demo language regression</title>
+<h1>Demo language regression</h1>
+<pre id="result" role="status">Running…</pre>
+<iframe id="landing" title="Landing under test" style="width: 100%; height: 70vh"></iframe>
+<script>
+const frame = document.querySelector('#landing');
+const result = document.querySelector('#result');
+const copy = {
+  en: {
+    heading: 'Watch a simulated buy, start to finish',
+    group: 'Demo steps',
+    steps: [
+      'Ask Onda for a simulated buy.',
+      'See the Jupiter quote captured for the demo.',
+      'Review the proposal before confirming.',
+      'Slide in Onda to confirm the simulation.',
+      'See the simulated purchase in the receipt.',
+    ],
+    note: "These screenshots show a simulated trade with no real money. The Jupiter quote was captured for this demo; it isn't a live price.",
+    chrome: 'onda — simulated trade screenshot',
+    controls: ['← Prev', 'Play', 'Pause', 'Next →'],
+    slideAlt: 'Onda confirmation card with the slider halfway through confirming the simulation',
+  },
+  es: {
+    heading: 'Mirá una compra simulada, de principio a fin',
+    group: 'Pasos de la demo',
+    steps: [
+      'Pedile a Onda una compra simulada.',
+      'Mirá la cotización de Jupiter registrada para la demo.',
+      'Revisá la propuesta antes de confirmar.',
+      'Deslizá en Onda para confirmar la simulación.',
+      'Mirá la compra simulada en el recibo.',
+    ],
+    note: 'Estas capturas muestran una operación simulada, sin dinero real. La cotización de Jupiter se registró para esta demo; no es un precio en vivo.',
+    chrome: 'onda — captura de una operación simulada',
+    controls: ['← Anterior', 'Reproducir', 'Pausar', 'Siguiente →'],
+    slideAlt: 'Tarjeta de confirmación de Onda con el control deslizante a mitad de recorrido para confirmar la simulación',
+  },
+};
+const images = ['step1-ask', 'step2-quote', 'step3-confirm', 'step4-slide', 'step5-receipt'];
+
+function equal(actual, expected, label) {
+  if (actual !== expected) throw new Error(`${label}: expected "${expected}", got "${actual}"`);
+}
+
+frame.addEventListener('load', () => {
+  const doc = frame.contentDocument;
+  const $ = (selector) => doc.querySelector(selector);
+  const text = (selector) => $(selector).textContent.trim();
+  const previousLang = localStorage.getItem('onda-lang');
+  const steps = [...doc.querySelectorAll('#demo .dstep')];
+  const figures = [...doc.querySelectorAll('#stageView figure')];
+
+  function check(lang, index, playing = false) {
+    const expected = copy[lang];
+    equal(doc.documentElement.lang, lang, 'document language');
+    equal(text('#demo h2'), expected.heading, 'walkthrough heading');
+    equal($('.demo-steps').getAttribute('aria-label'), expected.group, 'steps group name');
+    equal(steps.length, images.length, 'step count');
+    equal(figures.length, images.length, 'figure count');
+    steps.forEach((step, i) => {
+      equal(step.querySelector('.t').textContent, expected.steps[i], `description ${i + 1}`);
+      equal(step.getAttribute('aria-current'), i === index ? 'step' : null, `current step ${i + 1}`);
+      const figure = figures[i];
+      const img = figure.querySelector('img');
+      equal(figure.classList.contains('on'), i === index, `visible figure ${i + 1}`);
+      equal(figure.getAttribute('aria-hidden'), String(i !== index), `accessible figure ${i + 1}`);
+      equal(img.getAttribute('src'), `assets/${lang}/${images[i]}.png`, `image ${i + 1}`);
+      equal(Boolean(img.alt.trim()), true, `has alt ${i + 1}`);
+      equal(img.alt, i === 3 ? expected.slideAlt : img.getAttribute(`data-${lang}-alt`), `alt ${i + 1}`);
+    });
+    equal(text('#capN'), `0${index + 1} / 05`, 'caption number');
+    equal(text('#capText'), expected.steps[index], 'caption text');
+    equal(text('#demo .honest'), expected.note, 'simulation and quote note');
+    equal(text('#stage .chrome span'), expected.chrome, 'screenshot heading');
+    equal(text('#dPrev'), expected.controls[0], 'previous action');
+    equal(text('#dPlay'), expected.controls[playing ? 2 : 1], 'playback action');
+    equal(text('#dNext'), expected.controls[3], 'next action');
+  }
+
+  try {
+    $('#les').click();
+    steps[3].click();
+    check('es', 3);
+    $('#len').click();
+    check('en', 3);
+    $('#dPlay').click();
+    check('en', 3, true);
+    $('#les').click();
+    check('es', 3, true);
+    $('#dPlay').click();
+    check('es', 3);
+    $('#dNext').click();
+    check('es', 4);
+    $('#dPrev').click();
+    check('es', 3);
+    result.textContent = 'PASS: ES → EN → ES keeps the active step and localizes the walkthrough.';
+  } catch (error) {
+    result.textContent = `FAIL: ${error.message}`;
+    throw error;
+  } finally {
+    if (previousLang === null) localStorage.removeItem('onda-lang');
+    else localStorage.setItem('onda-lang', previousLang);
+  }
+}, {once: true});
+frame.src = '../site/index.html';
+</script>
+</html>
